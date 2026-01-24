@@ -387,7 +387,7 @@ export const projects: Project[] = [
         title: "ATARI Centipede",
         category: "game",
         shortDesc: "A C++ recreation of the classic arcade game, Centipede.",
-        thumbnail: "/media/centipedeThumbnail.png",
+        thumbnail: "/media/CentipedeThumbnail.png",
         tech: [
             "C++",
             "SFML (Graphics & Audio)",
