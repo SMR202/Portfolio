@@ -40,53 +40,34 @@ export function BentoGrid({ projects }: BentoGridProps) {
                     </motion.div>
 
                     {/* Bento Grid */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
+                    <div
                         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-fr"
+                        style={{
+                            transform: "translateZ(0)",
+                            willChange: "contents",
+                        }}
                     >
                         {/* Featured Projects (larger cards) */}
-                        {featuredProjects.map((project, index) => (
-                            <motion.div
-                                key={project.id}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{
-                                    duration: 0.5,
-                                    delay: index * 0.1,
-                                }}
-                            >
+                        {featuredProjects.map((project) => (
+                            <div key={project.id}>
                                 <ProjectCard
                                     project={project}
                                     onClick={() => setSelectedProject(project)}
                                     featured
                                 />
-                            </motion.div>
+                            </div>
                         ))}
 
                         {/* Regular Projects */}
-                        {regularProjects.map((project, index) => (
-                            <motion.div
-                                key={project.id}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{
-                                    duration: 0.5,
-                                    delay:
-                                        (featuredProjects.length + index) * 0.1,
-                                }}
-                            >
+                        {regularProjects.map((project) => (
+                            <div key={project.id}>
                                 <ProjectCard
                                     project={project}
                                     onClick={() => setSelectedProject(project)}
                                 />
-                            </motion.div>
+                            </div>
                         ))}
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 

@@ -118,9 +118,9 @@ export function PinnedHero() {
                                     ref={newTextRef}
                                     className="absolute top-0 left-0 right-0 space-y-6 sm:space-y-8"
                                 >
-                                    <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-8xl font-bold tracking-tight font-sans leading-tight">
+                                    <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-8xl font-bold tracking-tight font-sans leading-tight">
                                         Hi Stranger! 👋
-                                    </h2>
+                                    </h1>
                                     <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-600 dark:text-gray-400 font-light font-sans">
                                         I'm Sameer and I get the job done, with ❤️
                                     </p>

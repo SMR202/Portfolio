@@ -12,7 +12,6 @@ import {
 import { MacbookMockup } from "./macbook-mockup";
 import { Project } from "@/lib/project-data";
 import Lenis from "lenis";
-import Lenis from "lenis";
 
 interface ProjectModalProps {
     project: Project;
@@ -203,7 +202,6 @@ export function ProjectModal({
                                 {/* Problem */}
                                 <div className="space-y-3">
                                     <h3 className="text-xl font-bold font-sans text-black dark:text-white flex items-center gap-2">
-                                        <span className="text-2xl">🎯</span>{" "}
                                         Problem
                                     </h3>
                                     <p className="text-gray-700 dark:text-gray-300 font-sans leading-relaxed">
@@ -214,7 +212,6 @@ export function ProjectModal({
                                 {/* Solution */}
                                 <div className="space-y-3">
                                     <h3 className="text-xl font-bold font-sans text-black dark:text-white flex items-center gap-2">
-                                        <span className="text-2xl">💡</span>{" "}
                                         Solution
                                     </h3>
                                     <p className="text-gray-700 dark:text-gray-300 font-sans leading-relaxed">
@@ -225,7 +222,6 @@ export function ProjectModal({
                                 {/* Impact */}
                                 <div className="space-y-3">
                                     <h3 className="text-xl font-bold font-sans text-black dark:text-white flex items-center gap-2">
-                                        <span className="text-2xl">📈</span>{" "}
                                         Impact
                                     </h3>
                                     <p className="text-gray-700 dark:text-gray-300 font-sans leading-relaxed">

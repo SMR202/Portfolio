@@ -33,23 +33,45 @@ export function ProjectCard({
                         featured ? "h-72" : "h-48"
                     }`}
                 >
-                    {/* Placeholder gradient if no image */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 dark:from-gray-800 dark:via-gray-900 dark:to-black" />
+                    {/* Actual thumbnail or gradient fallback */}
+                    {project.thumbnail ? (
+                        <Image
+                            src={project.thumbnail}
+                            alt={project.title}
+                            fill
+                            className="object-cover"
+                            sizes={
+                                featured
+                                    ? "(max-width: 768px) 100vw, 50vw"
+                                    : "(max-width: 768px) 100vw, 25vw"
+                            }
+                        />
+                    ) : (
+                        <>
+                            {/* Placeholder gradient if no image */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 dark:from-gray-800 dark:via-gray-900 dark:to-black" />
 
-                    {/* Project thumbnail would go here */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-center space-y-2 p-6">
-                            <div className="text-5xl opacity-30">
-                                {project.category === "featured" && "⭐"}
-                                {project.category === "web" && "🌐"}
-                                {project.category === "automation" && "⚙️"}
-                                {project.category === "tool" && "🛠️"}
+                            {/* Project icon */}
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="text-center space-y-2 p-6">
+                                    <div className="text-5xl opacity-30">
+                                        {project.category === "featured" &&
+                                            "⭐"}
+                                        {project.category === "web" && "🌐"}
+                                        {project.category === "automation" &&
+                                            "⚙️"}
+                                        {project.category === "tool" && "🛠️"}
+                                        {project.category === "coming-soon" &&
+                                            "🚀"}
+                                        {project.category === "game" && "🎮"}
+                                    </div>
+                                    <p className="text-xs text-gray-500 dark:text-gray-400 font-mono">
+                                        {project.year}
+                                    </p>
+                                </div>
                             </div>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 font-mono">
-                                {project.year}
-                            </p>
-                        </div>
-                    </div>
+                        </>
+                    )}
 
                     {/* Hover Overlay */}
                     <motion.div

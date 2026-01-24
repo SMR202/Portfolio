@@ -30,7 +30,7 @@ export function MacbookMockup({
                     }}
                 >
                     {/* Camera notch */}
-                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full z-10 border border-gray-800" />
+                    <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full z-10 border border-gray-800" />
 
                     {/* Screen content */}
                     <div className="absolute inset-2 bg-white dark:bg-gray-900 rounded-lg overflow-hidden">

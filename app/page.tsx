@@ -7,32 +7,53 @@ import {
     SiJavascript,
     SiReact,
     SiNodedotjs,
-    SiDocker,
-    SiKubernetes,
-    SiTensorflow,
-    SiPytorch,
     SiTypescript,
+    SiKotlin,
+    SiPostgresql,
+    SiMysql,
+    SiSupabase,
+    SiExpo,
+    SiAndroid,
+    SiFirebase,
+    SiExpress,
+    SiSocketdotio,
+    SiHtml5,
+    SiCss3,
+    SiNextdotjs,
 } from "react-icons/si";
 import { DiJava } from "react-icons/di";
+import { SiTailwindcss } from "react-icons/si";
+import { SiDocker } from "react-icons/si";
 import { ModeToggle } from "@/components/theme-toggle";
 import { PinnedHero } from "@/components/pinned-hero";
 import { BentoGrid } from "@/components/bento-grid";
 import { projects } from "@/lib/project-data";
+import SkillArea from "@/components/skill-area";
 
 export default function Home() {
-    const skills = [
-        { name: "Python", icon: SiPython },
-        { name: "C++", icon: SiCplusplus },
-        { name: "Java", icon: DiJava },
-        { name: "JavaScript", icon: SiJavascript },
-        { name: "TypeScript", icon: SiTypescript },
-        { name: "React", icon: SiReact },
-        { name: "Node.js", icon: SiNodedotjs },
-        { name: "Docker", icon: SiDocker },
-        { name: "Kubernetes", icon: SiKubernetes },
-        { name: "TensorFlow", icon: SiTensorflow },
-        { name: "PyTorch", icon: SiPytorch },
-    ];
+//     const skills = [
+//         { name: "C / C++", icon: SiCplusplus },
+//         { name: "Python", icon: SiPython },
+//         { name: "JavaScript", icon: SiJavascript },
+//         { name: "TypeScript", icon: SiTypescript },
+//         { name: "Java", icon: DiJava },
+//         { name: "Kotlin", icon: SiKotlin },
+//         { name: "HTML", icon: SiHtml5 },
+//         { name: "CSS", icon: SiCss3 },
+//         { name: "Tailwind CSS", icon: SiTailwindcss },
+//         { name: "React", icon: SiReact },
+//         { name: "Next.js", icon: SiNextdotjs },
+//         { name: "React-Native", icon: SiReact },
+//         { name: "Expo", icon: SiExpo },
+//         { name: "Android", icon: SiAndroid },
+//         { name: "Firebase", icon: SiFirebase },
+//         { name: "Node.js", icon: SiNodedotjs },
+//         { name: "Express.js", icon: SiExpress },
+//         { name: "Docker", icon: SiDocker },
+//         { name: "PostgreSQL", icon: SiPostgresql },
+//         { name: "MySQL", icon: SiMysql },
+//         { name: "Supabase", icon: SiSupabase },
+//     ];
 
     return (
         <div className="bg-white dark:bg-black text-black dark:text-white">
@@ -47,8 +68,11 @@ export default function Home() {
             {/* Projects Section - Bento Grid with Modal */}
             <BentoGrid projects={projects} />
 
-            {/* Skills Section */}
-            <section className="min-h-screen py-32 px-6 bg-gray-50 dark:bg-gray-950">
+            <SkillArea />
+
+            
+            {/* Skills Section
+            <section className="min-h-screen py-32 px-6">
                 <div className="max-w-6xl mx-auto">
                     <motion.h2
                         className="text-5xl md:text-7xl font-bold mb-20 font-sans"
@@ -72,17 +96,17 @@ export default function Home() {
                                 }}
                                 viewport={{ once: true }}
                                 whileHover={{ scale: 1.1 }}
-                                className="flex flex-col items-center justify-center p-8 bg-white dark:bg-black border-2 border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-all duration-300"
+                                className="flex flex-col items-center justify-center p-8 hover:border-gray-500 dark:hover:border-gray-400 transition-all duration-300"
                             >
                                 <skill.icon className="text-6xl mb-4" />
-                                <span className="text-sm font-medium font-mono">
+                                <span className="text-sm font-medium font-mono text-gray-600 dark:text-gray-400">
                                     {skill.name}
                                 </span>
                             </motion.div>
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* Contact Section */}
             <section className="min-h-screen flex items-center justify-center px-6">
