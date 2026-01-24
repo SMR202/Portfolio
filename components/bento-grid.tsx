@@ -48,24 +48,45 @@ export function BentoGrid({ projects }: BentoGridProps) {
                         }}
                     >
                         {/* Featured Projects (larger cards) */}
-                        {featuredProjects.map((project) => (
-                            <div key={project.id}>
+                        {featuredProjects.map((project, index) => (
+                            <motion.div
+                                key={project.id}
+                                initial={{ opacity: 0, y: 60, scale: 0.9 }}
+                                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                                viewport={{ once: true, margin: "-100px" }}
+                                transition={{
+                                    duration: 0.7,
+                                    delay: index * 0.1,
+                                    ease: [0.25, 0.4, 0.25, 1],
+                                }}
+                            >
                                 <ProjectCard
                                     project={project}
                                     onClick={() => setSelectedProject(project)}
                                     featured
                                 />
-                            </div>
+                            </motion.div>
                         ))}
 
                         {/* Regular Projects */}
-                        {regularProjects.map((project) => (
-                            <div key={project.id}>
+                        {regularProjects.map((project, index) => (
+                            <motion.div
+                                key={project.id}
+                                initial={{ opacity: 0, y: 60, scale: 0.9 }}
+                                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                                viewport={{ once: true, margin: "-100px" }}
+                                transition={{
+                                    duration: 0.7,
+                                    delay:
+                                        (featuredProjects.length + index) * 0.1,
+                                    ease: [0.25, 0.4, 0.25, 1],
+                                }}
+                            >
                                 <ProjectCard
                                     project={project}
                                     onClick={() => setSelectedProject(project)}
                                 />
-                            </div>
+                            </motion.div>
                         ))}
                     </div>
                 </div>

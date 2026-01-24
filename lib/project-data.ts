@@ -125,7 +125,48 @@ export const projects: Project[] = [
         demoUrl: "",
         githubUrl: "https://github.com/SMR202/IntegrityVerificationSystem",
         gallery: [],
-        year: "2024"
+        year: "2025"
+    },
+    {
+        id: "reddit-content-automation",
+        title: "Content Automation",
+        category: "automation",
+        shortDesc: "An automated workflow that scrapes Reddit stories, generates voiceovers, and publishes YouTube videos",
+        thumbnail: "/media/YTAutomationThumbnail.png",
+        tech: [
+            "n8n",
+            "Python",
+            "Node.js",
+            "Google Gemini API",
+            "Azure Text-to-Speech",
+            "Google Sheets API",
+            "YouTube API",
+            "Google Drive API",
+            "Apify (Reddit scraping)",
+            "SSML (Speech Synthesis)"
+        ],
+        
+        // Case study content
+        problem: "Creating YouTube content from Reddit stories manually is time-consuming, requiring scraping posts, writing scripts, generating voiceovers, editing videos, and uploading—all repetitive tasks that could be automated.",
+        
+        solution: "I built an automated content pipeline using n8n that scrapes top Reddit posts from specific subreddits, enhances the text with AI, generates natural-sounding voiceovers using Azure TTS with SSML formatting, overlays the audio on background videos using Remotion, and automatically uploads the finished videos to YouTube with SEO-optimized titles, descriptions, and tags. The workflow runs on a schedule and tracks processed stories in Google Sheets to avoid duplicates.",
+        
+        impact: "The automation completely eliminates manual work in the content creation process, handling everything from story selection to YouTube publication without human intervention. The pipeline demonstrates integration of multiple APIs and services (Reddit scraping, AI enhancement, text-to-speech, video rendering, cloud storage) orchestrated through n8n's visual workflow builder.     By using AI for text enhancement and SEO optimization, plus SSML for natural speech patterns with pauses and prosody, the system produces content that sounds human-narrated rather than robotic. The workflow showcases practical automation architecture including scheduled triggers, API rate limiting handling, file management across cloud storage, and error recovery.",
+        
+        features: [
+            "Automated Reddit scraping using Apify API with configurable subreddit, time range, and post count",
+            "AI-powered story enhancement and SEO optimization (titles, descriptions, tags) using Google Gemini and OpenRouter",
+            "Azure Text-to-Speech with SSML formatting for natural voiceovers including prosody, pauses, and chunking",
+            "Automated video rendering using Remotion with background video selection from Google Drive library",
+            "Direct YouTube upload with metadata, thumbnails, and privacy settings configured automatically",
+            "Google Sheets tracking system to manage processed stories and prevent duplicate uploads",
+            "Scheduled execution (daily/monthly) with complete end-to-end automation requiring no manual intervention"
+        ],
+        
+        demoUrl: "",
+        githubUrl: "",
+        gallery: [],
+        year: "2025"
     },
     {
         id: "busin",

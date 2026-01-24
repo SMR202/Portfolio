@@ -31,29 +31,29 @@ import { projects } from "@/lib/project-data";
 import SkillArea from "@/components/skill-area";
 
 export default function Home() {
-//     const skills = [
-//         { name: "C / C++", icon: SiCplusplus },
-//         { name: "Python", icon: SiPython },
-//         { name: "JavaScript", icon: SiJavascript },
-//         { name: "TypeScript", icon: SiTypescript },
-//         { name: "Java", icon: DiJava },
-//         { name: "Kotlin", icon: SiKotlin },
-//         { name: "HTML", icon: SiHtml5 },
-//         { name: "CSS", icon: SiCss3 },
-//         { name: "Tailwind CSS", icon: SiTailwindcss },
-//         { name: "React", icon: SiReact },
-//         { name: "Next.js", icon: SiNextdotjs },
-//         { name: "React-Native", icon: SiReact },
-//         { name: "Expo", icon: SiExpo },
-//         { name: "Android", icon: SiAndroid },
-//         { name: "Firebase", icon: SiFirebase },
-//         { name: "Node.js", icon: SiNodedotjs },
-//         { name: "Express.js", icon: SiExpress },
-//         { name: "Docker", icon: SiDocker },
-//         { name: "PostgreSQL", icon: SiPostgresql },
-//         { name: "MySQL", icon: SiMysql },
-//         { name: "Supabase", icon: SiSupabase },
-//     ];
+    //     const skills = [
+    //         { name: "C / C++", icon: SiCplusplus },
+    //         { name: "Python", icon: SiPython },
+    //         { name: "JavaScript", icon: SiJavascript },
+    //         { name: "TypeScript", icon: SiTypescript },
+    //         { name: "Java", icon: DiJava },
+    //         { name: "Kotlin", icon: SiKotlin },
+    //         { name: "HTML", icon: SiHtml5 },
+    //         { name: "CSS", icon: SiCss3 },
+    //         { name: "Tailwind CSS", icon: SiTailwindcss },
+    //         { name: "React", icon: SiReact },
+    //         { name: "Next.js", icon: SiNextdotjs },
+    //         { name: "React-Native", icon: SiReact },
+    //         { name: "Expo", icon: SiExpo },
+    //         { name: "Android", icon: SiAndroid },
+    //         { name: "Firebase", icon: SiFirebase },
+    //         { name: "Node.js", icon: SiNodedotjs },
+    //         { name: "Express.js", icon: SiExpress },
+    //         { name: "Docker", icon: SiDocker },
+    //         { name: "PostgreSQL", icon: SiPostgresql },
+    //         { name: "MySQL", icon: SiMysql },
+    //         { name: "Supabase", icon: SiSupabase },
+    //     ];
 
     return (
         <div className="bg-white dark:bg-black text-black dark:text-white">
@@ -70,7 +70,6 @@ export default function Home() {
 
             <SkillArea />
 
-            
             {/* Skills Section
             <section className="min-h-screen py-32 px-6">
                 <div className="max-w-6xl mx-auto">
@@ -111,24 +110,45 @@ export default function Home() {
             {/* Contact Section */}
             <section className="min-h-screen flex items-center justify-center px-6">
                 <div className="max-w-4xl w-full">
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                        className="space-y-12"
-                    >
-                        <h2 className="text-5xl md:text-7xl font-bold font-sans">
+                    <div className="space-y-12">
+                        <motion.h2
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
+                            transition={{
+                                duration: 0.8,
+                                ease: [0.25, 0.4, 0.25, 1],
+                            }}
+                            className="text-5xl md:text-7xl font-bold font-sans"
+                        >
                             Get In Touch
-                        </h2>
+                        </motion.h2>
 
-                        <p className="text-2xl text-gray-600 dark:text-gray-400 font-sans">
+                        <motion.p
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
+                            transition={{
+                                duration: 0.8,
+                                delay: 0.2,
+                                ease: [0.25, 0.4, 0.25, 1],
+                            }}
+                            className="text-2xl text-gray-600 dark:text-gray-400 font-sans"
+                        >
                             I'm always open to discussing new projects, creative
                             ideas, or opportunities to be part of your visions.
-                        </p>
+                        </motion.p>
 
                         <div className="space-y-6">
                             <motion.a
+                                initial={{ opacity: 0, x: -40 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true, margin: "-100px" }}
+                                transition={{
+                                    duration: 0.8,
+                                    delay: 0.4,
+                                    ease: [0.25, 0.4, 0.25, 1],
+                                }}
                                 href="mailto:sameeramjad202@gmail.com"
                                 className="block text-3xl md:text-5xl font-bold hover:text-gray-600 dark:hover:text-gray-400 transition-colors duration-300 font-mono"
                                 whileHover={{ x: 20 }}
@@ -136,7 +156,17 @@ export default function Home() {
                                 sameeramjad202@gmail.com →
                             </motion.a>
 
-                            <div className="flex flex-wrap gap-6 pt-8">
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-100px" }}
+                                transition={{
+                                    duration: 0.8,
+                                    delay: 0.6,
+                                    ease: [0.25, 0.4, 0.25, 1],
+                                }}
+                                className="flex flex-wrap gap-6 pt-8"
+                            >
                                 <motion.a
                                     href="https://github.com/smr202"
                                     target="_blank"
@@ -156,19 +186,25 @@ export default function Home() {
                                 >
                                     LinkedIn →
                                 </motion.a>
-                            </div>
+                            </motion.div>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 
             {/* Footer */}
             <footer className="py-12 px-6 border-t border-gray-200 dark:border-gray-800">
-                <div className="max-w-6xl mx-auto text-center text-gray-600 dark:text-gray-400">
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="max-w-6xl mx-auto text-center text-gray-600 dark:text-gray-400"
+                >
                     <p className="font-sans">
                         © 2026 Sameer. Built with Next.js & Framer Motion.
                     </p>
-                </div>
+                </motion.div>
             </footer>
         </div>
     );

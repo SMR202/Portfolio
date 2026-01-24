@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import {
     SiCplusplus,
@@ -29,122 +28,113 @@ interface Skill {
     name: string;
     icon: React.ElementType;
     color: string;
-    depth: number; // 1-3, determines z-index and parallax intensity
 }
 
-const skills: Skill[] = [
-    { name: "C / C++", icon: SiCplusplus, color: "#00599C", depth: 2 },
-    { name: "Python", icon: SiPython, color: "#3776AB", depth: 1 },
-    { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", depth: 3 },
-    { name: "TypeScript", icon: SiTypescript, color: "#3178C6", depth: 1 },
-    { name: "Java", icon: DiJava, color: "#007396", depth: 2 },
-    { name: "Kotlin", icon: SiKotlin, color: "#7F52FF", depth: 3 },
-    { name: "HTML", icon: SiHtml5, color: "#E34F26", depth: 1 },
-    { name: "CSS", icon: SiCss3, color: "#1572B6", depth: 2 },
-    { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", depth: 3 },
-    { name: "React", icon: SiReact, color: "#61DAFB", depth: 2 },
-    { name: "Next.js", icon: SiNextdotjs, color: "#000000", depth: 1 },
-    { name: "React-Native", icon: SiReact, color: "#61DAFB", depth: 3 },
-    { name: "Expo", icon: SiExpo, color: "#000020", depth: 1 },
-    { name: "Android", icon: SiAndroid, color: "#3DDC84", depth: 2 },
-    { name: "Firebase", icon: SiFirebase, color: "#FFCA28", depth: 3 },
-    { name: "Node.js", icon: SiNodedotjs, color: "#339933", depth: 2 },
-    { name: "Express.js", icon: SiExpress, color: "#000000", depth: 1 },
-    { name: "Docker", icon: SiDocker, color: "#2496ED", depth: 3 },
-    { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1", depth: 1 },
-    { name: "MySQL", icon: SiMysql, color: "#4479A1", depth: 2 },
-    { name: "Supabase", icon: SiSupabase, color: "#3ECF8E", depth: 3 },
+const allSkills: Skill[] = [
+    { name: "C / C++", icon: SiCplusplus, color: "#00599C" },
+    { name: "Python", icon: SiPython, color: "#3776AB" },
+    { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+    { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+    { name: "Java", icon: DiJava, color: "#007396" },
+    { name: "Kotlin", icon: SiKotlin, color: "#7F52FF" },
+    { name: "HTML", icon: SiHtml5, color: "#E34F26" },
+    { name: "CSS", icon: SiCss3, color: "#1572B6" },
+    { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+    { name: "React", icon: SiReact, color: "#61DAFB" },
+    { name: "Next.js", icon: SiNextdotjs, color: "#000000" },
+    { name: "React Native", icon: SiReact, color: "#61DAFB" },
+    { name: "Expo", icon: SiExpo, color: "#000020" },
+    { name: "Android", icon: SiAndroid, color: "#3DDC84" },
+    { name: "Firebase", icon: SiFirebase, color: "#FFCA28" },
+    { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
+    { name: "Express.js", icon: SiExpress, color: "#000000" },
+    { name: "Docker", icon: SiDocker, color: "#2496ED" },
+    { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+    { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+    { name: "Supabase", icon: SiSupabase, color: "#3ECF8E" },
 ];
 
-function SkillCard({ skill, index }: { skill: Skill; index: number }) {
-    const [isHovered, setIsHovered] = useState(false);
+// Split skills into 3 rows
+const row1Skills = allSkills.slice(0, 7);
+const row2Skills = allSkills.slice(7, 14);
+const row3Skills = allSkills.slice(14, 21);
 
+function SkillItem({ skill }: { skill: Skill }) {
     return (
-        <div
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            className="group relative cursor-pointer"
-            style={{
-                transformStyle: "preserve-3d",
-                zIndex: isHovered ? 50 : 10 + skill.depth,
-                willChange: "transform",
-            }}
-        >
+        <div className="group relative flex items-center gap-4 px-8 py-4 bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-800 rounded-2xl hover:border-gray-400 dark:hover:border-gray-600 transition-all duration-300 hover:scale-105 hover:shadow-xl mx-4 flex-shrink-0">
+            {/* Glow effect on hover */}
             <div
-                className="relative overflow-hidden rounded-2xl border-2 border-border bg-background/40 backdrop-blur-xl p-8 h-full transition-all duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-2"
+                className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10"
                 style={{
-                    transform: `translateZ(${skill.depth * 20}px)`,
-                    boxShadow: isHovered
-                        ? `0 ${skill.depth * 20}px ${skill.depth * 40}px -${
-                              skill.depth * 10
-                          }px ${skill.color}40`
-                        : `0 ${skill.depth * 8}px ${skill.depth * 16}px -${
-                              skill.depth * 4
-                          }px rgba(0,0,0,0.1)`,
-                    willChange: "transform",
+                    background: `radial-gradient(circle, ${skill.color}40, transparent 70%)`,
+                }}
+            />
+
+            {/* Icon */}
+            <div
+                className="text-4xl transition-all duration-300 group-hover:scale-110"
+                style={{
+                    color: skill.color,
                 }}
             >
-                {/* Glassmorphism gradient background */}
-                <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{
-                        background: `radial-gradient(circle at 50% 0%, ${skill.color}15, transparent 70%)`,
-                    }}
-                />
-
-                {/* Animated gradient border */}
-                <div
-                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                        background: `linear-gradient(135deg, ${skill.color}40, transparent)`,
-                        maskImage:
-                            "linear-gradient(transparent, transparent calc(100% - 2px), black calc(100% - 2px))",
-                    }}
-                />
-
-                {/* Floating light effect - simplified for performance */}
-                <div
-                    className="absolute -top-1/2 -right-1/2 w-full h-full rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none"
-                    style={{
-                        background: `radial-gradient(circle, ${skill.color}, transparent 70%)`,
-                    }}
-                />
-
-                {/* Content */}
-                <div className="relative flex flex-col items-center justify-center gap-4 h-full min-h-[160px]">
-                    <div
-                        style={{
-                            color: isHovered ? skill.color : "currentColor",
-                            willChange: "transform",
-                        }}
-                        className="text-5xl md:text-6xl transition-all duration-300 group-hover:scale-110"
-                    >
-                        <skill.icon />
-                    </div>
-
-                    <span className="text-sm md:text-base font-mono font-semibold text-center px-3 py-1.5 rounded-full bg-background/60 backdrop-blur-sm border border-border group-hover:border-primary/50 transition-all duration-300 group-hover:translate-y-1">
-                        {skill.name}
-                    </span>
-
-                    {/* Depth indicator dots
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1">
-                        {Array.from({ length: skill.depth }).map((_, i) => (
-                            <motion.div
-                                key={i}
-                                className="w-1.5 h-1.5 rounded-full bg-primary/40"
-                                animate={{
-                                    scale: isHovered ? [1, 1.5, 1] : 1,
-                                }}
-                                transition={{
-                                    duration: 0.6,
-                                    delay: i * 0.1,
-                                    repeat: isHovered ? Infinity : 0,
-                                }}
-                            />
-                        ))}
-                    </div> */}
-                </div>
+                <skill.icon />
             </div>
+
+            {/* Name */}
+            <span className="text-lg font-semibold font-mono text-gray-900 dark:text-gray-100 whitespace-nowrap">
+                {skill.name}
+            </span>
+
+            {/* Accent line */}
+            <div
+                className="absolute bottom-0 left-0 right-0 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"
+                style={{ backgroundColor: skill.color }}
+            />
+        </div>
+    );
+}
+
+function MarqueeRow({
+    skills,
+    direction = "left",
+    speed = 40,
+}: {
+    skills: Skill[];
+    direction?: "left" | "right";
+    speed?: number;
+}) {
+    // Duplicate skills multiple times to create seamless loop
+    const duplicatedSkills = [
+        ...skills,
+        ...skills,
+        ...skills,
+        ...skills,
+        ...skills,
+    ];
+
+    return (
+        <div className="relative overflow-hidden py-4">
+            {/* Gradient fades on edges */}
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white dark:from-black to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white dark:from-black to-transparent z-10 pointer-events-none" />
+
+            {/* Scrolling container */}
+            <motion.div
+                className="flex"
+                animate={{
+                    x: direction === "left" ? ["0%", "-20%"] : ["-20%", "0%"],
+                }}
+                transition={{
+                    duration: speed,
+                    repeat: Infinity,
+                    ease: "linear",
+                    repeatType: "loop",
+                }}
+            >
+                {duplicatedSkills.map((skill, index) => (
+                    <SkillItem key={`${skill.name}-${index}`} skill={skill} />
+                ))}
+            </motion.div>
         </div>
     );
 }
@@ -152,54 +142,44 @@ function SkillCard({ skill, index }: { skill: Skill; index: number }) {
 export default function SkillArea() {
     return (
         <section className="relative w-full py-32 overflow-hidden">
-            {/* Ambient background effects */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
+            {/* Background effects */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gray-50 dark:via-gray-900/50 to-transparent pointer-events-none" />
 
-            <div className="container mx-auto px-6">
+            <div className="relative">
                 {/* Section Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
+                    className="text-center mb-20 px-6"
                 >
-                    <h2 className="text-4xl md:text-6xl font-bold mb-4">
+                    <h2 className="text-5xl md:text-7xl font-bold mb-6 font-sans">
                         Skills & Technologies
                     </h2>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+                    <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-sans max-w-3xl mx-auto">
                         Tools I use to craft exceptional digital experiences
                     </p>
                 </motion.div>
 
-                {/* Floating Cards Grid */}
-                <div
-                    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8 max-w-7xl mx-auto"
-                    style={{
-                        perspective: "1000px",
-                        transform: "translateZ(0)",
-                        backfaceVisibility: "hidden",
-                    }}
-                >
-                    {skills.map((skill, index) => (
-                        <SkillCard
-                            key={skill.name}
-                            skill={skill}
-                            index={index}
-                        />
-                    ))}
+                {/* Marquee Rows */}
+                <div className="space-y-6">
+                    <MarqueeRow
+                        skills={row1Skills}
+                        direction="left"
+                        speed={30}
+                    />
+                    <MarqueeRow
+                        skills={row2Skills}
+                        direction="right"
+                        speed={25}
+                    />
+                    <MarqueeRow
+                        skills={row3Skills}
+                        direction="left"
+                        speed={35}
+                    />
                 </div>
-
-                {/* Interaction Hint */}
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.8 }}
-                    className="text-center text-sm text-muted-foreground mt-16"
-                >
-                    Hover over cards to experience the depth
-                </motion.p>
             </div>
         </section>
     );

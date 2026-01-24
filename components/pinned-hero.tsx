@@ -122,7 +122,8 @@ export function PinnedHero() {
                                         Hi Stranger! 👋
                                     </h1>
                                     <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-600 dark:text-gray-400 font-light font-sans">
-                                        I'm Sameer and I get the job done, with ❤️
+                                        I'm Sameer and I get the job done, with
+                                        ❤️
                                     </p>
                                 </div>
                             </div>
@@ -161,8 +162,9 @@ export function PinnedHero() {
                                 </a>
 
                                 <a
-                                    href="/resume.pdf"
-                                    download
+                                    href="/media/resume.pdf"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="flex items-center rounded-4xl gap-1 px-4 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base bg-black text-white dark:bg-white dark:text-black hover:opacity-80 transition-all duration-300 font-sans"
                                 >
                                     <FaFileDownload className="text-xl" />
